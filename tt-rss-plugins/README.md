@@ -21,7 +21,7 @@
 
 |名称|版本|说明|
 |:-|:-|:-|
-|ttrss|plugins-26.10-c02520ff|amd64;arm64v8;arm32v7,集成postgres数据库(PostgreSQL-17.9),mercury-parser-api,opencc-api,及一些常用插件|
+|ttrss|plugins-26.11-7240fb58|amd64;arm64v8;arm32v7,集成postgres数据库(PostgreSQL-17.9),mercury-parser-api,opencc-api,及一些常用插件|
 
 #### 版本升级注意：
 
