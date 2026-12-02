@@ -3,7 +3,7 @@ services:
     # github镜像：ghcr.io/gshang2017/baidunetdisk:latest
     image: johngong/baidunetdisk:latest
     container_name: baidunetdisk
-    #shm_size: "128mb"
+    #shm_size: "256mb"
     #ulimits:
     #  memlock:
     #    soft: -1
