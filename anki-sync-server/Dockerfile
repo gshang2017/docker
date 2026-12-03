@@ -1,9 +1,9 @@
-FROM rust:alpine3.24 AS builder
+FROM alpine:3.24 AS builder
 
-ARG ANKI_VER=26.09.4
+ARG ANKI_VER=26.09.5
 
 RUN apk update \
-&& apk add --no-cache build-base protobuf \
+&& apk add --no-cache build-base cargo protobuf \
 && cargo install --git https://github.com/ankitects/anki.git \
     --tag ${ANKI_VER} \
     --root /anki-server  \
@@ -28,7 +28,7 @@ COPY --chmod=755 root /
 COPY --from=builder /anki-server/bin/anki-sync-server /usr/local/bin/anki-sync-server
 
 RUN apk update \
-&& apk add --no-cache wget xz bash shadow tzdata \
+&& apk add --no-cache wget xz bash shadow tzdata libgcc \
 # install s6-overlay
 && if [ "$(uname -m)" = "x86_64" ];then s6_arch=x86_64;elif [ "$(uname -m)" = "aarch64" ];then s6_arch=aarch64;elif [ "$(uname -m)" = "armv7l" ];then s6_arch=arm; fi \
 && wget -P /tmp https://github.com/just-containers/s6-overlay/releases/download/v${S6_VER}/s6-overlay-noarch.tar.xz \
