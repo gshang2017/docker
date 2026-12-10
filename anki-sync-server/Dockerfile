@@ -1,6 +1,6 @@
 FROM alpine:3.24 AS builder
 
-ARG ANKI_VER=26.09.5
+ARG ANKI_VER=26.11
 
 RUN apk update \
 && apk add --no-cache build-base cargo protobuf \
