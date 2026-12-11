@@ -12,7 +12,7 @@
 
 |名称|版本|说明|
 |:-|:-|:-|
-|baidunetdisk|8.10.5|amd64|
+|baidunetdisk|8.11.2|amd64|
 |baidunetdisk|4.17.7|arm64|
 
 #### 升级注意：
