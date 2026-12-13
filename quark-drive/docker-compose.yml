@@ -1,0 +1,17 @@
+services:
+  quark-drive:
+    image: quark-drive:0.2.0
+    platform: linux/amd64
+    container_name: quark-drive
+    ports:
+      - "5800:5800"
+      - "5900:5900"
+    volumes:
+      - ./config:/config
+      - ./Downloads:/config/Downloads
+    environment:
+      USER_ID: 1000
+      GROUP_ID: 1000
+      # VNC_PASSWORD: "password"
+      # SECURE_CONNECTION: 1
+    restart: unless-stopped
