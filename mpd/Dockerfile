@@ -1,6 +1,6 @@
 FROM alpine:3.24 AS mympd
 
-ARG MYMPD_VER=26.1.3
+ARG MYMPD_VER=27.0.0
 
 WORKDIR /myMPD
 RUN wget -O /tmp/mympd.tar.gz https://github.com/jcorporation/myMPD/archive/refs/tags/v${MYMPD_VER}.tar.gz
@@ -46,7 +46,6 @@ ENV ENABLE_DMESG=false
 COPY --chmod=755 root /
 COPY --chmod=755 startapp.sh /startapp.sh
 COPY --from=mympd --chmod=755 /myMPD/release/bin/mympd /usr/local/bin/
-COPY --from=mympd --chmod=755 /myMPD/release/bin/mympd-script /usr/local/bin/
 COPY --from=mympd --chmod=755 /myMPD/cli_tools/mympd-config/mympd-config /usr/local/bin/
 COPY --from=mpd --chmod=755 /mpd /
 COPY --from=mpd-test --chmod=755 /mpd/usr/local/bin/mpd-test /usr/local/bin/mpd-test
