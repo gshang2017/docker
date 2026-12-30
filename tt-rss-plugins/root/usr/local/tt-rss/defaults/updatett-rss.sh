@@ -11,6 +11,7 @@ if [ "$TTRSS_UPDATE_AUTO" == "true" ]; then
   git checkout -- /usr/local/tt-rss/app/themes.local
   git pull --shallow-since=$(echo "`git show --pretty=format:"%ct" | head -1`-86400" | date -d @`bc` "+%Y-%m-%d")
   if [ -n "$TTRSS_ALLOW_PORTS" ] && [ "$TTRSS_ALLOW_PORTS" != "80,443" ]; then
+    sed -i "s/\[80, 443\]/\[80, 443, $TTRSS_ALLOW_PORTS\]/" /usr/local/tt-rss/app/classes/UrlHelper.php
     sed -i "s/\[80, 443, ''\]/\[80, 443, $TTRSS_ALLOW_PORTS, ''\]/" /usr/local/tt-rss/app/classes/UrlHelper.php
     if [ "$TTRSS_ALLOW_LOCAL_IP" == "true" ]; then
         ttrss_allow_ports=$(echo "$TTRSS_ALLOW_PORTS" | tr ',' ' ')
